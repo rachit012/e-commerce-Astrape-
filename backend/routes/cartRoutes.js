@@ -1,0 +1,10 @@
+const express = require('express');
+const { getCart, addToCart, removeFromCart, syncCart } = require('../controllers/cartController');
+const { protect } = require('../middleware/authMiddleware');
+const router = express.Router();
+router.use(protect);
+router.route('/').get(getCart);
+router.route('/add').post(addToCart);
+router.route('/sync').post(syncCart);
+router.route('/remove/:productId').delete(removeFromCart);
+module.exports = router;
